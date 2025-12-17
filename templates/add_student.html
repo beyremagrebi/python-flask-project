@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Ajouter Étudiant{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="card-title mb-0">Ajouter un Étudiant</h2>
+                </div>
+                <div class="card-body">
+                    <form method="POST" class="row g-3">
+                        <div class="col-md-6">
+                            <label for="name" class="form-label">Nom</label>
+                            <input type="text" name="name" class="form-control" id="name" placeholder="Nom" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control" id="email" placeholder="Email" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="level" class="form-label">Niveau</label>
+                            <select name="level" class="form-select" id="level" required>
+                                <option value="1A">1A</option>
+                                <option value="2A">2A</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">Ajouter</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

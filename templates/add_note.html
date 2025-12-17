@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Ajouter une Note{% endblock %}
+{% block content %}
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="card-title mb-0">Ajouter une Note</h2>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="student_id" class="form-label">Étudiant</label>
+                            <select name="student_id" class="form-select" required>
+                                <option value="">Sélectionner un étudiant</option>
+                                {% for student in students %}
+                                <option value="{{ student.id }}">{{ student.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="module_id" class="form-label">Module</label>
+                            <select name="module_id" class="form-select" required>
+                                <option value="">Sélectionner un module</option>
+                                {% for module in modules %}
+                                <option value="{{ module.id }}">{{ module.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="grade" class="form-label">Note</label>
+                            <input type="number" name="grade" class="form-control" placeholder="Note" step="0.01" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Ajouter</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

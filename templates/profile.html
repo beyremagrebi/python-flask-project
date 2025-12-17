@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Profil{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="card-title mb-0">Profil Utilisateur</h2>
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data" class="row g-3">
+                        <div class="col-md-6">
+                            <label for="username" class="form-label">Nom d'utilisateur</label>
+                            <input type="text" name="username" value="{{ user.username }}" class="form-control" id="username" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" name="email" value="{{ user.email }}" class="form-control" id="email" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="photo" class="form-label">Photo de profil</label>
+                            <input type="file" name="photo" class="form-control" id="photo">
+                        </div>
+                        {% if user.profile_photo %}
+                        <div class="col-12">
+                            <label class="form-label">Photo actuelle</label>
+                            <div class="text-center">
+                                <img src="{{ url_for('static', filename='uploads/' + user.profile_photo) }}" class="img-fluid rounded-circle" style="max-width: 150px;" alt="Profile Photo">
+                            </div>
+                        </div>
+                        {% endif %}
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">Mettre à jour</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

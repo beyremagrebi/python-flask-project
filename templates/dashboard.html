@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord{% endblock %}
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="card-title mb-0">Tableau de bord</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card text-center mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">Total Étudiants</h5>
+                                    <p class="card-text display-6">{{ total_students }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-center mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">Total Modules</h5>
+                                    <p class="card-text display-6">{{ total_modules }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-center mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">Total Notes</h5>
+                                    <p class="card-text display-6">{{ total_notes }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card text-center mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">Moyenne des Notes</h5>
+                                    <p class="card-text display-6">{{ avg_notes }}/20</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <canvas id="doughnutChart" width="200" height="100"></canvas>
+                        </div>
+                        <div class="col-md-4">
+                            <canvas id="barChart" width="200" height="100"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Doughnut chart
+        var doughnutCtx = document.getElementById('doughnutChart');
+        if (doughnutCtx) {
+            doughnutCtx = doughnutCtx.getContext('2d');
+            renderDoughnutChart(doughnutCtx, ['Étudiants', 'Modules', 'Notes'], [{{ total_students }}, {{ total_modules }}, {{ total_notes }}]);
+        }
+
+        // Bar chart
+        var barCtx = document.getElementById('barChart');
+        if (barCtx) {
+            barCtx = barCtx.getContext('2d');
+            renderBarChart(barCtx, ['Étudiants', 'Modules'], [{{ total_students }}, {{ total_modules }}]);
+        }
+
+
+    });
+</script>
+{% endblock %}

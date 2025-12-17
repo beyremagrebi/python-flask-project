@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h2 class="card-title mb-0">Notifications</h2>
+                    <a href="{{ url_for('notification_bp.add_notification') }}" class="btn btn-light">Ajouter une Notification</a>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Message</th>
+                                    <th>Vu</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for notif in notifications %}
+                                <tr>
+                                    <td>{{ notif.message }}</td>
+                                    <td>{{ 'Oui' if notif.seen else 'Non' }}</td>
+                                    <td>
+                                        {% if not notif.seen %}
+                                        <a href="{{ url_for('notification_bp.mark_seen', notif_id=notif.id) }}" class="btn btn-sm btn-outline-primary">Marquer comme vu</a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
